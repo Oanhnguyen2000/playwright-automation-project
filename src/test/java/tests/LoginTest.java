@@ -25,7 +25,7 @@ public class LoginTest {
     @BeforeMethod
     public void setup() {
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false).setSlowMo(0));
+        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(true).setSlowMo(0));
 
         // tạo không gian làm việc mới
         context = browser.newContext();
