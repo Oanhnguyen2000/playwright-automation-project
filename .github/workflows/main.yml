@@ -1,0 +1,39 @@
+name: Playwright Automation Tests
+
+on:
+  schedule:
+    # Hẹn giờ chạy (theo giờ UTC)
+    - cron: '0 17 * * *'
+  workflow_dispatch: 
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 1. Lấy code từ GitHub
+      uses: actions/checkout@v4
+
+    - name: 2. Cài đặt Java 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: 3. Tải các thư viện Maven
+      run: mvn clean install -DskipTests
+
+    - name: 4. Cài đặt trình duyệt cho Playwright
+      run: mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps"
+
+    - name: 5. Chạy kịch bản Test
+      run: mvn test
+
+    - name: 6. Lưu lại báo cáo và ảnh chụp
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: |
+          target/surefire-reports/
+          *.png
