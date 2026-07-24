@@ -25,7 +25,7 @@ public class BaseTest {
 
         // 2. Mở trình duyệt Chromium lên, cấu hình setHeadless(false) để cửa sổ trình
         // duyệt bật ra màn hình
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(true));
 
         // 3. Tạo một môi trường ẩn danh hoàn toàn mới (Giúp xóa sạch cookie/cache giữa
         // các bài test)
